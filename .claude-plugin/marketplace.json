@@ -1,0 +1,16 @@
+{
+  "name": "timechief",
+  "owner": {
+    "name": "TimeChief",
+    "email": "hello@timechief.com"
+  },
+  "description": "Official TimeChief plugins for Claude.",
+  "plugins": [
+    {
+      "name": "timechief",
+      "source": "./",
+      "description": "Check recorded work hours, record and correct completed work entries, and plan shifts in your TimeChief team.",
+      "category": "productivity"
+    }
+  ]
+}

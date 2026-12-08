@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "timechief": {
+      "type": "http",
+      "url": "https://agentapi-653gnngcqq-uc.a.run.app/mcp"
+    }
+  }
+}

@@ -19,8 +19,9 @@ Call `create_work_entry` with:
 
 - `member_id`.
 - `idempotency_key`: a new random value of 8 to 128 letters, digits, `-`, or `_`. Use the same value if you retry the same request.
-- `fields.from` and `fields.to`: timestamps with an offset, for example `2026-12-03T09:00:00+01:00`.
-- Optional `fields.note`, `fields.work_site_id` from `list_work_sites`, and `fields.pauses`. Each pause has its own `id`, `from`, and `to`.
+- `fields`: an object with these values:
+  - `from` and `to`: timestamps with an offset, for example `2026-12-03T09:00:00+01:00`.
+  - Optional `note`, `work_site_id` from `list_work_sites`, and `pauses`. Each pause has its own `id`, `from`, and `to`.
 
 Read the result back with `get_work_entry` and report the saved times and the entry ID.
 

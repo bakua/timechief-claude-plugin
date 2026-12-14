@@ -1,7 +1,7 @@
 {
   "name": "timechief",
   "displayName": "TimeChief",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check recorded work hours, record and correct completed work entries, and plan shifts in your TimeChief team.",
   "author": {
     "name": "TimeChief",
@@ -12,7 +12,7 @@
   "repository": "https://github.com/bakua/timechief-claude-plugin",
   "license": "MIT",
   "keywords": ["time tracking", "timesheets", "work hours", "shift scheduling", "teams"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.timechief.com",
   "supportUrl": "https://www.timechief.com/contact",
   "privacyPolicyUrl": "https://www.timesheetapp.co/privacy_policy.html",

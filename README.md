@@ -4,23 +4,9 @@ TimeChief is a time tracking and shift scheduling app for teams. This plugin con
 
 ## Connect
 
-1. Add the TimeChief plugin in Claude.
-2. Connect the TimeChief connector when Claude asks.
-3. Sign in with your TimeChief account and choose a team.
-4. Choose the permissions that Claude can use. Read access is selected by default. Entry changes and shift changes are separate permissions.
+When you first use the plugin, Claude asks you to connect TimeChief. Sign in with your TimeChief account and choose a team. Then choose the permissions that Claude can use. Read access is selected by default. Entry changes and shift changes are separate permissions.
 
 You can review and revoke the connection at any time in the TimeChief app under Settings → AI integrations.
-
-## Install in Claude Code
-
-Run these commands in Claude Code:
-
-```
-/plugin marketplace add bakua/timechief-claude-plugin
-/plugin install timechief@timechief
-```
-
-Then run `/mcp`, select `timechief`, and sign in.
 
 ## Use it
 

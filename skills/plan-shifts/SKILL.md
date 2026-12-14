@@ -23,7 +23,7 @@ Shift times are local calendar values, such as `2026-12-05T08:00:00`. You can al
 
 ## Before any change
 
-1. Call `get_team`. Check that `capabilities.shift_writes` is true. Only administrators and supervisors can change shifts. The connection also needs the shift permissions.
+1. Call `get_team`. Check that the `shift_writes` value in `capabilities` is true. Only administrators and supervisors can change shifts. The connection also needs the shift permissions.
 2. Tell the user what you will change, for whom, and when. Wait for a clear yes.
 3. Use a new random `idempotency_key` for each change. Use the same value if you retry the same request.
 

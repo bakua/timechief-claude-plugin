@@ -1,8 +1,8 @@
 {
   "name": "timechief",
   "displayName": "TimeChief",
-  "version": "1.0.1",
-  "description": "Check recorded work hours, record and correct completed work entries, and plan shifts in your TimeChief team.",
+  "version": "1.0.2",
+  "description": "Connect your TimeChief account to check hours, record completed work, and plan shifts in your current team.",
   "author": {
     "name": "TimeChief",
     "email": "hello@timechief.com",

@@ -9,10 +9,10 @@ Use the TimeChief connector tools. Read data only. Do not change entries in this
 
 ## Find the team and the member
 
-1. Call `get_team` to learn the connected team, the caller's `rights`, and the granted `scopes`.
-2. Call `list_team_members`. Follow every `next_cursor` until `has_more` is false. Do not stop after the first page.
-3. Match the person by `display_name`. If more than one member matches, ask the user which one. Use `get_team_member` to read one member's role or supervisor links again.
-4. For "me" or "my hours", call `get_profile` and match its `name` with a member `display_name`. The profile `id` is not a member ID. If the name matches more than one member, ask the user.
+1. Call `get_team` for each request. TimeChief selects the current team automatically. If the team changed, discard previous member IDs, work site IDs, and cursors.
+2. For "me" or "my hours", use the `member_id` from `get_team` directly. Use `get_profile` only for questions about the connected account.
+3. For other people or team totals, call `list_team_members`. Follow every `next_cursor` until `has_more` is false.
+4. Match named people by `display_name`. Ask which person the user means if several names match. Use `get_team_member` to check a member's role or supervisor links.
 
 Employees can see only the members that the app lets them see. If the person is not in the list, say that the connected account cannot see them. Do not guess an ID.
 

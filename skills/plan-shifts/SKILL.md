@@ -7,6 +7,8 @@ description: Read and plan shifts in TimeChief. Use when the user asks who works
 
 Use the TimeChief connector tools. Shift changes can send notifications to employees, so confirm each change with the user first.
 
+Call `get_team` for each request. TimeChief selects the current team automatically. For "my shifts", use the returned `member_id`. If the team changed, refresh all member, work site, schedule, and shift IDs.
+
 ## Shift records
 
 - A **shift schedule** groups shifts. Read schedules with `list_shift_schedules` and `get_shift_schedule`.
@@ -15,7 +17,7 @@ Use the TimeChief connector tools. Shift changes can send notifications to emplo
 
 The server does not expand recurring rules into dates. To answer "who works on Friday", read both the scheduled shifts and the recurring rules for each member. Then calculate the dates from `recurrence`, `recurrenceInterval`, `recurrenceDaysOfWeek`, `recurrenceDayOfMonth`, `monthlyRecurrenceType`, `recurrenceFrom`, `recurrenceTo`, and `recurrenceExcludedDates`.
 
-Follow every `next_cursor` on each list until `has_more` is false. Find members with `list_team_members`.
+Follow every `next_cursor` on each list until `has_more` is false. Find other members with `list_team_members`.
 
 ## Times
 
@@ -23,9 +25,10 @@ Shift times are local calendar values, such as `2026-12-05T08:00:00`. You can al
 
 ## Before any change
 
-1. Call `get_team`. Check that the `shift_writes` value in `capabilities` is true. Only administrators and supervisors can change shifts. The connection also needs the shift permissions.
-2. Tell the user what you will change, for whom, and when. Wait for a clear yes.
-3. Use a new random `idempotency_key` for each change. Use the same value if you retry the same request.
+1. Check that `shift_writes` in `capabilities` is true. Check `scopes` for the specific change. Only administrators and supervisors can change shifts.
+2. Show the team, affected members, times, and proposed change. Wait for a clear yes.
+3. Check `get_team` again after confirmation. If the team or your member ID changed, discard the previous IDs and confirmation. Resolve the request again and ask for fresh confirmation.
+4. Use a new random `idempotency_key` for each change. Use the same value if you retry the same request.
 
 ## Make changes
 

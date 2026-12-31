@@ -9,7 +9,7 @@
     {
       "name": "timechief",
       "source": "./",
-      "description": "Check recorded work hours, record and correct completed work entries, and plan shifts in your TimeChief team.",
+      "description": "Connect your TimeChief account to check hours, record completed work, and plan shifts in your current team.",
       "category": "productivity"
     }
   ]

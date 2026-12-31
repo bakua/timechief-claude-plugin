@@ -1,6 +1,6 @@
 ---
 name: record-work-entries
-description: Create, correct, or archive completed work entries in TimeChief. Use when the user asks to add hours, log work, fix a start or end time, add a break, change a note or work site, or delete a work entry.
+description: Create, correct, or archive completed work entries in TimeChief. Use when the user asks to record attendance, add hours, log work, fix a start or end time, add a break, change a note or work site, or delete a work entry.
 ---
 
 # Record work entries in TimeChief
@@ -9,9 +9,13 @@ Use the TimeChief connector tools. These tools change data, so confirm each chan
 
 ## Before any change
 
-1. Call `get_team`. Check that `scopes` contains the needed permission: `entries:create`, `entries:update`, or `entries:delete`. If it is missing, tell the user to reconnect TimeChief and allow entry changes.
-2. Find the member with `list_team_members`. Follow every `next_cursor`. For "me", match the `get_profile` `name` with a member `display_name`. Ask the user if more than one member matches.
-3. Tell the user the member, date, start, end, breaks, note, and work site that you will save. Wait for a clear yes.
+1. Call `get_team` for each request. TimeChief selects the current team automatically.
+2. Check `scopes` for the required permission, such as `entries:create`, `entries:update`, or `entries:delete`. If it is missing, ask the user to reconnect and allow that action.
+3. Before creating an entry, check `create_entry_manually_allowed`. If it is false, explain that the current team rules prevent manual entries. Stop without writing.
+4. For "me" or "my hours", use the `member_id` from `get_team` directly. For another person, call `list_team_members` and follow every `next_cursor`. Ask which person the user means if several names match.
+5. Show the team, member, date, times, breaks, note, and work site. Wait for a clear yes.
+
+After confirmation, check `get_team` again. If the team or your member ID changed, discard the previous IDs and confirmation. Resolve the request again and ask for fresh confirmation.
 
 ## Create an entry
 
@@ -43,4 +47,5 @@ The `delete_work_entry` tool archives the entry. The entry stays in the history.
 - These tools work only on completed work. Running timers stay in the TimeChief app.
 - The server calculates pay and paid breaks. Do not try to set pay values.
 - Locked periods, deletion rules, and access to other members stay in force. If the server refuses a change, explain the reason it gives. Do not look for a way around it.
+- If TimeChief reports `ambiguous_owner`, stop. Do not retry under a different member or team. Suggest reconnecting only if TimeChief requests it.
 - Allocated time changes need the TimeChief app.
